@@ -33,3 +33,9 @@ peripheral-only and multirole controllers, the MPSL and its common front-end
 module library, for the hard-float and softfp float ABIs. To update, copy the
 `include` directories and those libraries from the new tag, and update
 `VERSION`.
+
+## Pebble Time display FPGA bitstream
+
+`pebble/snowy/display.fpga` is the iCE40LP1K bitstream that drives the
+display of the Pebble Time (snowy). It was released under the Apache 2.0
+license with the original Pebble firmware source code, as a binary only.
