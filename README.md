@@ -39,3 +39,11 @@ module library, for the hard-float and softfp float ABIs. To update, copy the
 `pebble/snowy/display.fpga` is the iCE40LP1K bitstream that drives the
 display of the Pebble Time (snowy). It was released under the Apache 2.0
 license with the original Pebble firmware source code, as a binary only.
+
+## TI CC256x init scripts
+
+`ti/TIInit_6.7.16.bts` is TI's init script (service pack) for the CC256xB,
+combining the main script with its BLE add-on, from TI's Bluetooth service
+packs (commit 3aa1d75 of coredevices/ti-bt-service-packs), under the TI
+license in `ti/LICENSE`. The controller needs it after every power-up; its
+name carries the firmware version the controller reports.
