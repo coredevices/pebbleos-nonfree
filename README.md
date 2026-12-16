@@ -40,6 +40,14 @@ module library, for the hard-float and softfp float ABIs. To update, copy the
 display of the Pebble Time (snowy). It was released under the Apache 2.0
 license with the original Pebble firmware source code, as a binary only.
 
+The firmware embeds `pebble/snowy/display.fpga.sle`, the bitstream with its
+zero runs encoded, which it decodes while programming the FPGA. Regenerate it
+when the bitstream changes:
+
+```
+python3 pebble/snowy/sle.py pebble/snowy/display.fpga pebble/snowy/display.fpga.sle
+```
+
 ## TI CC256x init scripts
 
 `ti/TIInit_6.7.16.bts` is TI's init script (service pack) for the CC256xB,
