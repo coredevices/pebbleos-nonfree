@@ -55,3 +55,16 @@ combining the main script with its BLE add-on, from TI's Bluetooth service
 packs (commit 3aa1d75 of coredevices/ti-bt-service-packs), under the TI
 license in `ti/LICENSE`. The controller needs it after every power-up; its
 name carries the firmware version the controller reports.
+
+## AIC8800 Wi-Fi firmware
+
+`aic8800/fmacfw_8800d80_u02.bin` and `aic8800/fmacfw_8800d80_h_u02.bin` are
+the firmware of the AIC8800D80 Wi-Fi controllers, the AIC8800D40 modules
+included, for the standard and the H parts (v6.9.1.1, build of Aug 18 2026).
+They come from the SiFli SDK (commit 9281c03,
+`customer/peripherals/wifi/aic8800d40-n/platform/fmac/fw`), which carries
+them as arrays of 32-bit words, `fmacfw_8800d80_u02.h` and
+`fmacfw_8800d80_h_u02.h`: the files here are those words in little-endian
+order, unchanged. They are under the license in `aic8800/LICENSE.aic`, which
+allows redistribution of the unmodified firmware. The controller has no
+firmware of its own and loads one at every start.
