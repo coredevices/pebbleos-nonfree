@@ -13,6 +13,17 @@ python3 sf32lb52/gen_lcpu_patch.py sf32lb52/lcpu_patch_rev_b.c sf32lb52/lcpu_pat
 The script fails if the vendor file changes layout or install logic; review
 the change before adapting the script.
 
+Chip revision A3, the parts with a number for a line (SF32LB520 to
+SF32LB527), takes another patch, `sf32lb52/lcpu_patch.c`, and the code its
+LCPU runs from RAM, `sf32lb52/lcpu_52x.c`. Both are from the vendor SDK
+(`drivers/cmsis/sf32lb52x` and `example/rom_bin/lcpu_general_ble_img`,
+SiFli-SDK commit e848a99), under the Apache 2.0 license:
+
+```
+python3 sf32lb52/gen_lcpu_patch.py --series sf32lb52_rev_a sf32lb52/lcpu_patch.c sf32lb52/lcpu_patch_rev_a.h
+python3 sf32lb52/gen_lcpu_patch.py --series sf32lb52_rev_a --image sf32lb52/lcpu_52x.c sf32lb52/lcpu_image_rev_a.h
+```
+
 ## SF32LB57 LCPU patch
 
 `sf32lb57/lcpu_patch.c` is the patch from the vendor SDK
